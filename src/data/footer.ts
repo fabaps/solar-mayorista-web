@@ -22,7 +22,7 @@ export const FOOTER_SECTIONS = [
         icon: "mdi:phone",
       },
       {
-        label: "javier@adepenlinea.com",
+        label: "dmedina@adepenlinea.com",
         href: "mailto:info@mayoristasolar.com",
         icon: "mdi:email",
       },
