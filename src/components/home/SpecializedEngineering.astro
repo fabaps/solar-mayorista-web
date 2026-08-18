@@ -9,7 +9,7 @@ import { SPECIALIZED_ENGINEERING } from "@data/specializedEngineering";
   class="relative bg-gray-200 w-full lg:h-screen px-[5%] z-1"
 >
   <div class="flex flex-col items-center justify-center w-full h-full">
-    <h2 class="text-4xl lg:text-6xl font-black">
+    <h2 class="text-4xl lg:text-6xl font-black text-center">
       <span class="text-[#004fa8]">INGENIERÍA</span>
       <span class="text-gray-900">ESPECIALIZADA</span>
     </h2>
@@ -35,7 +35,7 @@ import { SPECIALIZED_ENGINEERING } from "@data/specializedEngineering";
         <button data-filter="business" class="w-24">Business</button>
       </div>
 
-      <div class="grid grid-cols-3 gap-2">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
         {
           SPECIALIZED_ENGINEERING.map((item) => (
             <div
@@ -53,7 +53,7 @@ import { SPECIALIZED_ENGINEERING } from "@data/specializedEngineering";
               <div class="absolute top-0 left-0 w-full h-full bg-radial-[at_50%_75%] from-[#004ea9BB] from-40% to-[#004ea9] backdrop-blur-xs" />
 
               {item.subImgs && (
-                <div class="absolute top-0 right-0 flex items-center justify-center gap-4 w-fit h-auto bg-white/25 px-6 py-1">
+                <div class="absolute top-0 right-1/2 lg:right-0 -translate-x-1/2 lg:translate-x-none flex items-center justify-center gap-4 w-fit h-auto bg-white/25 px-6 py-1">
                   {item.subImgs.map((subImg) => (
                     <Image src={subImg} alt={"Logo"} class="w-28 h-auto" />
                   ))}
