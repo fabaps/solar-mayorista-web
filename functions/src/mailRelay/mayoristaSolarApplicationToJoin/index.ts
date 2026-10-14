@@ -7,7 +7,10 @@ import type { ApplicationToJoinData } from "./template";
 
 const MAILRELAY_API_KEY = defineSecret("MAILRELAY_API_KEY");
 const MAILRELAY_ACCOUNT_NAME = defineSecret("MAILRELAY_ACCOUNT_NAME");
-const NOTIFICATION_EMAIL = "dmedina@adepenlinea.com";
+const NOTIFICATION_EMAILS = [
+  "dmedina@adepenlinea.com",
+  "esteban@adepenlinea.com",
+];
 
 export const mayoristaSolarApplicationToJoin = onRequest(
   {
@@ -25,7 +28,7 @@ export const mayoristaSolarApplicationToJoin = onRequest(
     const html = getApplicationToJoinTemplate(data);
 
     await sendMail(
-      NOTIFICATION_EMAIL,
+      NOTIFICATION_EMAILS,
       `Nueva solicitud - Aplica Solar Mayorista - ${data.name}`,
       html,
       MAILRELAY_API_KEY.value(),

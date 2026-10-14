@@ -2,7 +2,7 @@ const fromEmail = "campus@adepenlinea.com";
 const fromName = "Mayorista Solar";
 
 export const sendMail = async (
-  toEmail: string,
+  toEmail: string | string[],
   subject: string,
   html: string,
   apiKey: string,
@@ -10,6 +10,7 @@ export const sendMail = async (
   recipientName = "Mayorista Solar",
 ): Promise<void> => {
   const url = `https://${accountName}.ipzmarketing.com/api/v1/send_emails`;
+  const emails = Array.isArray(toEmail) ? toEmail : [toEmail];
 
   const response = await fetch(url, {
     method: "POST",
@@ -19,7 +20,7 @@ export const sendMail = async (
     },
     body: JSON.stringify({
       from: { email: fromEmail, name: fromName },
-      to: [{ email: toEmail, name: recipientName }],
+      to: emails.map((email) => ({ email, name: recipientName })),
       subject,
       html_part: html,
     }),
