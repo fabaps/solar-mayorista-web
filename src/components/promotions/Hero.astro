@@ -39,7 +39,9 @@ import { Image } from "astro:assets";
       </div>
     </div>
 
-    <div class="animate-on-fade-up relative w-full h-full border rounded-2xl">
+    <div
+      class="animate-on-fade-up group relative w-full h-full border rounded-2xl shadow-black/35 shadow-xl overflow-hidden"
+    >
       <Image
         src="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fpromociones%2Ffondos%2Ffondo-de-un-panel-solar.png?alt=media&token=4ec11e47-2bb7-4771-a4b7-dc5e65bb14c0"
         alt=""
@@ -50,6 +52,14 @@ import { Image } from "astro:assets";
         fetchpriority={"auto"}
         decoding="async"
       />
+      <div
+        class="absolute top-0 right-0 w-[10%] h-full bg-gray-200/15 -skew-x-12 opacity-0 group-hover:opacity-100 group-hover:-translate-x-[900%] transition-all duration-700 ease-in-out"
+      >
+      </div>
+      <div
+        class="absolute top-0 right-4 w-[1%] h-full bg-gray-200/15 -skew-x-12 opacity-0 group-hover:opacity-100 group-hover:-translate-x-[8700%] transition-all duration-750 ease-in-out"
+      >
+      </div>
 
       <div
         class="relative flex flex-col items-between justify-between w-full h-full text-left pl-[45%] pr-2 py-2"
@@ -134,7 +144,8 @@ import { Image } from "astro:assets";
           </div>
 
           <a
-            href="/aplica"
+            href="https://api.whatsapp.com/send/?phone=50246090412&text=Buen día, me gustaría hacer un pedido de Paneles Solares Bifaciales&type=phone_number&app_absent=0"
+            target="_blank"
             class="group flex items-center bg-green-600 hover:underline w-fit px-3 py-1.5 rounded-md font-bold text-nowrap truncate"
           >
             <Icon name="mdi:whatsapp" class={"text-3xl mr-1"} />
