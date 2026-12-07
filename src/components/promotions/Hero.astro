@@ -1,14 +1,21 @@
 ---
 import { Icon } from "astro-icon/components";
 import { BIFACIAL_PANEL } from "@data/bifacialPanel";
+import { Image } from "astro:assets";
 ---
 
 <section class="relative w-full h-full bg-white pt-22 pb-8">
   <div class="absolute top-0 left-0 w-full h-full bg-white z-1">
-    <img
-      src="https://images.unsplash.com/photo-1509391366360-2e959784a276?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    <Image
+      src="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fpromociones%2Ffondos%2Ffondo-de-campo-con-paneles-solares.avif?alt=media&token=81a7ba1b-8ac8-4b7b-a557-34faf88a4ea9"
       alt=""
-      class="w-full min-w-full h-full min-h-full max-h-full object-cover grayscale-25 mask-b-from-10% mask-b-to-100%"
+      class="animate-fade-in w-full min-w-full h-full min-h-full max-h-full object-cover grayscale-25 mask-b-from-10% mask-b-to-100%"
+      width={1080}
+      height={1080}
+      quality={"low"}
+      loading={"eager"}
+      fetchpriority={"auto"}
+      decoding="async"
     />
     <div
       class="absolute top-0 left-0 w-full h-full bg-linear-to-r from-[#004ea9] to-[#004ea999] mask-b-from-10% mask-b-to-100%"
@@ -32,11 +39,16 @@ import { BIFACIAL_PANEL } from "@data/bifacialPanel";
       </div>
     </div>
 
-    <div class="relative w-full h-full border rounded-2xl">
-      <img
+    <div class="animate-on-fade-up relative w-full h-full border rounded-2xl">
+      <Image
         src="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fpromociones%2Ffondos%2Ffondo-de-un-panel-solar.png?alt=media&token=4ec11e47-2bb7-4771-a4b7-dc5e65bb14c0"
         alt=""
         class="absolute top-0 left-0 w-full h-full object-cover rounded-2xl"
+        inferSize
+        quality={"low"}
+        loading={"lazy"}
+        fetchpriority={"auto"}
+        decoding="async"
       />
 
       <div
