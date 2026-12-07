@@ -1,0 +1,139 @@
+---
+import { Icon } from "astro-icon/components";
+import { BIFACIAL_PANEL } from "@data/bifacialPanel";
+---
+
+<section class="relative w-full h-full bg-white pt-22 pb-8">
+  <div class="absolute top-0 left-0 w-full h-full bg-white z-1">
+    <img
+      src="https://images.unsplash.com/photo-1509391366360-2e959784a276?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+      alt=""
+      class="w-full min-w-full h-full min-h-full max-h-full object-cover grayscale-25 mask-b-from-10% mask-b-to-100%"
+    />
+    <div
+      class="absolute top-0 left-0 w-full h-full bg-linear-to-r from-[#004ea9] to-[#004ea999] mask-b-from-10% mask-b-to-100%"
+    >
+    </div>
+  </div>
+
+  <div
+    class="relative z-10 flex flex-col items-center justify-center text-center text-white w-full h-full px-[5%]"
+  >
+    <h1 class="text-5xl uppercase font-bold">Promociones</h1>
+    <div class="relative text-center w-fit mb-4">
+      <div
+        class="absolute top-1/2 right-1/1 -translate-y-1/2 -translate-x-2 w-12 h-1 bg-linear-to-l from-white to-inherit"
+      >
+      </div>
+      <h2 class="text-xl">No te pierdas nuestras ofertas especiales</h2>
+      <div
+        class="absolute top-1/2 left-1/1 -translate-y-1/2 translate-x-2 w-12 h-1 bg-linear-to-r from-white to-inherit"
+      >
+      </div>
+    </div>
+
+    <div class="relative w-full h-full border rounded-2xl">
+      <img
+        src="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fpromociones%2Ffondos%2Ffondo-de-un-panel-solar.png?alt=media&token=4ec11e47-2bb7-4771-a4b7-dc5e65bb14c0"
+        alt=""
+        class="absolute top-0 left-0 w-full h-full object-cover rounded-2xl"
+      />
+
+      <div
+        class="relative flex flex-col items-between justify-between w-full h-full text-left pl-[45%] pr-2 py-2"
+      >
+        <div class="w-full h-auto">
+          <h3
+            class:list={[
+              "relative text-4xl font-bold uppercase mb-2",
+              "before:absolute before:bottom-0 before:left-0 before:translate-y-1 before:w-2/3 before:h-0.5 before:bg-linear-to-r before:from-white before:to-inherit",
+            ]}
+          >
+            Paneles Bifaciales
+          </h3>
+
+          <div
+            class="flex flex-row items-center justify-start gap-2 text-lg font-semibold mb-4"
+          >
+            <span class="flex items-center justify-start gap-1">
+              <Icon name="mdi:check-circle" class={"text-green-300"} />
+              Doble Vidrio
+            </span>
+
+            <span class="text-xs">|</span>
+            <span>Mayor Rendimiento</span>
+          </div>
+        </div>
+
+        <div
+          class="flex items-center justify-center w-full h-auto gap-8 pb-[10%]"
+        >
+          <div
+            class:list={[
+              "relative flex flex-col",
+              "before:absolute before:bottom-0 before:-right-4 before:translate-y-1 before:w-1 before:h-full before:bg-linear-to-b before:from-inherit before:via-white before:to-inherit",
+            ]}
+          >
+            <div
+              class:list={[
+                "relative flex items-end font-bold gradient-yellow text-base/4 uppercase mb-3",
+                "before:absolute before:bottom-0 before:left-0 before:translate-y-2 before:w-2/3 before:h-0.5 before:bg-linear-to-r before:from-inherit before:via-white before:to-inherit",
+              ]}
+            >
+              <span class="text-7xl">Q890</span>
+              <div class="flex flex-col gap-0">
+                <span>Por</span>
+                <span>Panel</span>
+              </div>
+            </div>
+
+            <span class="text-sm">*En la compra mínima de 36 unidades*</span>
+          </div>
+
+          <ul class="text-md">
+            {
+              BIFACIAL_PANEL.map((feature) => (
+                <li class="flex items-center justify-start gap-1 text-nowrap truncate">
+                  <Icon name="mdi:check-circle" class={"text-green-100"} />
+                  {feature}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="flex items-end w-full h-auto gap-8">
+          <div class="flex items-center gap-4 pb-2">
+            <div class="flex items-center gap-2 font-bold">
+              <Icon
+                name="lucide:alarm-clock"
+                class={"text-[#FFD700] text-3xl"}
+              />
+              <span>Disponible</span>
+            </div>
+
+            <span>|</span>
+
+            <div
+              class="relative before:absolute before:bottom-0 before:left-0 before:translate-y-1 before:w-2/3 before:h-0.5 before:bg-[#FFD700] text-nowrap"
+            >
+              <span class="text-sm">Hasta agotar existencias</span>
+            </div>
+          </div>
+
+          <a
+            href="/aplica"
+            class="group flex items-center bg-green-600 hover:underline w-fit px-3 py-1.5 rounded-md font-bold text-nowrap truncate"
+          >
+            <Icon name="mdi:whatsapp" class={"text-3xl mr-1"} />
+            <span>Hacer mi orden</span>
+            <Icon
+              name="lucide:arrow-right"
+              class="group-hover:translate-x-1 transition-all duration-500 ml-2"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
