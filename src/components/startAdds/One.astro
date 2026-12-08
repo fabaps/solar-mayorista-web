@@ -8,17 +8,17 @@ interface Props {
 const { image } = Astro.props;
 ---
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-1 lg:grid-cols-2">
   <img src={image} alt="" class="w-full h-full object-cover" />
   <div
-    class="bg-white w-full h-full flex flex-col items-start justify-center p-6"
+    class="bg-white w-full h-full flex flex-col items-start justify-center p-2 lg:p-6"
   >
     <span
       class="text-xs bg-amber-100 text-yellow-800 px-3 py-1 rounded-xl font-semibold"
       >Importación por contenedor</span
     >
 
-    <span class="text-blue-950 text-2xl font-black my-4"
+    <span class="text-blue-950 text-base lg:text-2xl font-black my-4"
       >Trae tu contenedor de equipos solares</span
     >
 
@@ -56,9 +56,13 @@ const { image } = Astro.props;
         href="https://api.whatsapp.com/send/?phone=50230916300&text=Buen día, estoy interesado en la compra de 36 paneles LONGi de 615W&type=phone_number&app_absent=0"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-center bg-green-500 text-white w-fit px-4 py-1.5 text-sm rounded-full font-bold text-nowrap truncate shadow-green-300/50 shadow-lg"
+        class="flex items-center bg-green-500 text-white w-fit px-2 lg:px-4 py-1.5 text-xs lg:text-sm rounded-full font-bold text-nowrap truncate shadow-green-300/50 shadow-lg"
       >
-        <Icon name="mdi:whatsapp" class={"text-2xl mr-1"} aria-hidden="true" />
+        <Icon
+          name="mdi:whatsapp"
+          class={"text-xl lg:text-2xl mr-1"}
+          aria-hidden="true"
+        />
         <span>Quiero hablar con un asesor</span>
       </a>
 

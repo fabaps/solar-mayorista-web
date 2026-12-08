@@ -6,10 +6,7 @@ import { Icon } from "astro-icon/components";
 <button id="open-modal">Abrir modal</button>
 
 <!-- Modal -->
-<div
-  id="modal"
-  class="fixed inset-0 z-[9999] hidden items-center justify-center"
->
+<div id="modal" class="fixed inset-0 z-[9999] flex items-center justify-center">
   <div
     class="absolute inset-0 bg-black/80 backdrop-blur-sm"
     id="modal-backdrop"
@@ -28,7 +25,7 @@ import { Icon } from "astro-icon/components";
     </button>
 
     <div
-      class="flex w-full items-center justify-center overflow-hidden rounded-2xl"
+      class="flex w-full items-center justify-center overflow-hidden rounded-2xl lg:min-h-82"
       id="modal-slide"
     >
       <div class="slide-content hidden">
@@ -124,4 +121,6 @@ import { Icon } from "astro-icon/components";
     if (e.key === "ArrowLeft") showSlide(currentSlide - 1);
     if (e.key === "ArrowRight") showSlide(currentSlide + 1);
   });
+
+  openModal();
 </script>
