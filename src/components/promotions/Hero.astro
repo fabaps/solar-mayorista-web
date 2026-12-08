@@ -4,7 +4,7 @@ import { BIFACIAL_PANEL } from "@data/bifacialPanel";
 import { Image } from "astro:assets";
 ---
 
-<section class="relative w-full h-full bg-white pt-22 pb-8">
+<section class="relative w-full h-auto lg:h-full bg-white pt-22 pb-8">
   <div class="absolute top-0 left-0 w-full h-full bg-white z-1">
     <Image
       src="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fpromociones%2Ffondos%2Ffondo-de-campo-con-paneles-solares.avif?alt=media&token=81a7ba1b-8ac8-4b7b-a557-34faf88a4ea9"
@@ -26,13 +26,15 @@ import { Image } from "astro:assets";
   <div
     class="relative z-10 flex flex-col items-center justify-center text-center text-white w-full h-full px-[5%]"
   >
-    <h1 class="text-5xl uppercase font-bold">Promociones</h1>
+    <h1 class="text-4xl lg:text-5xl uppercase font-bold">Promociones</h1>
     <div class="relative text-center w-fit mb-4">
       <div
         class="absolute top-1/2 right-1/1 -translate-y-1/2 -translate-x-2 w-12 h-1 bg-linear-to-l from-white to-inherit"
       >
       </div>
-      <h2 class="text-xl">No te pierdas nuestras ofertas especiales</h2>
+      <h2 class="text-xs lg:text-xl">
+        No te pierdas nuestras ofertas especiales
+      </h2>
       <div
         class="absolute top-1/2 left-1/1 -translate-y-1/2 translate-x-2 w-12 h-1 bg-linear-to-r from-white to-inherit"
       >
@@ -45,13 +47,17 @@ import { Image } from "astro:assets";
       <Image
         src="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fpromociones%2Ffondos%2Ffondo-de-un-panel-solar.png?alt=media&token=4ec11e47-2bb7-4771-a4b7-dc5e65bb14c0"
         alt=""
-        class="absolute top-0 left-0 w-full h-full object-cover rounded-2xl"
+        class="absolute top-0 left-0 w-full h-full object-cover object-left rounded-2xl"
         inferSize
         quality={"low"}
         loading={"lazy"}
         fetchpriority={"auto"}
         decoding="async"
       />
+      <div
+        class="lg:hidden absolute top-0 right-0 w-full h-full bg-linear-to-br from-[#004ea999] to-[#004ea9]"
+      >
+      </div>
       <div
         class="absolute top-0 right-0 w-[10%] h-full bg-gray-200/15 -skew-x-12 opacity-0 group-hover:opacity-100 group-hover:-translate-x-[900%] transition-all duration-700 ease-in-out"
       >
@@ -62,7 +68,7 @@ import { Image } from "astro:assets";
       </div>
 
       <div
-        class="relative flex flex-col items-between justify-between w-full h-full text-left pl-[45%] pr-2 py-2"
+        class="relative flex flex-col items-between justify-between w-full h-full text-left pl-2 lg:pl-[45%] pr-2 pt-4 pb-2"
       >
         <div class="w-full h-auto">
           <h3
@@ -75,7 +81,7 @@ import { Image } from "astro:assets";
           </h3>
 
           <div
-            class="flex flex-row items-center justify-start gap-2 text-lg font-semibold mb-4"
+            class="flex flex-row items-center justify-start gap-2 text-lg font-semibold mb-8 lg:mb-4"
           >
             <span class="flex items-center justify-start gap-1">
               <Icon name="mdi:check-circle" class={"text-green-300"} />
@@ -88,12 +94,12 @@ import { Image } from "astro:assets";
         </div>
 
         <div
-          class="flex items-center justify-center w-full h-auto gap-8 pb-[10%]"
+          class="flex flex-col lg:flex-row items-center justify-center w-full h-auto gap-10 lg:gap-8 lg:pb-[10%] mb-12 lg:mb-0"
         >
           <div
             class:list={[
               "relative flex flex-col",
-              "before:absolute before:bottom-0 before:-right-4 before:translate-y-1 before:w-1 before:h-full before:bg-linear-to-b before:from-inherit before:via-white before:to-inherit",
+              "before:invisible before:lg:visible before:absolute before:bottom-0 before:-right-4 before:translate-y-1 before:w-1 before:h-full before:bg-linear-to-b before:from-inherit before:via-white before:to-inherit",
             ]}
           >
             <div
@@ -102,7 +108,7 @@ import { Image } from "astro:assets";
                 "before:absolute before:bottom-0 before:left-0 before:translate-y-2 before:w-2/3 before:h-0.5 before:bg-linear-to-r before:from-inherit before:via-white before:to-inherit",
               ]}
             >
-              <span class="text-7xl">Q890</span>
+              <span class="text-7xl">Q820</span>
               <div class="flex flex-col gap-0">
                 <span>Por</span>
                 <span>Panel</span>
@@ -124,8 +130,10 @@ import { Image } from "astro:assets";
           </ul>
         </div>
 
-        <div class="flex items-end w-full h-auto gap-8">
-          <div class="flex items-center gap-4 pb-2">
+        <div
+          class="flex flex-col lg:flex-row items-end w-full h-auto gap-6 lg:gap-8"
+        >
+          <div class="flex items-center gap-4 pb-0 lg:pb-2">
             <div class="flex items-center gap-2 font-bold">
               <Icon
                 name="lucide:alarm-clock"
@@ -144,7 +152,7 @@ import { Image } from "astro:assets";
           </div>
 
           <a
-            href="https://api.whatsapp.com/send/?phone=50246090412&text=Buen día, me gustaría hacer un pedido de Paneles Solares Bifaciales&type=phone_number&app_absent=0"
+            href="https://api.whatsapp.com/send/?phone=50246090412&text=Buen día, estoy interesado en la compra de 36 paneles LONGi de 615W&type=phone_number&app_absent=0"
             target="_blank"
             class="group flex items-center bg-green-600 hover:underline w-fit px-3 py-1.5 rounded-md font-bold text-nowrap truncate"
           >
