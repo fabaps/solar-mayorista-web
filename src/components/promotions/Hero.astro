@@ -10,8 +10,11 @@ const product = {
 };
 ---
 
-<section class="relative w-full h-auto lg:h-full bg-white pt-22 pb-8">
-  <div class="absolute top-0 left-0 w-full h-full bg-white z-1">
+<section
+  class="relative w-full h-auto lg:h-full bg-white pt-22 pb-8"
+  aria-labelledby="promociones-heading"
+>
+  <div class="absolute top-0 left-0 w-full h-full bg-white z-1" aria-hidden="true">
     <Image
       src="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fpromociones%2Ffondos%2Ffondo-de-campo-con-paneles-solares.avif?alt=media&token=81a7ba1b-8ac8-4b7b-a557-34faf88a4ea9"
       alt=""
@@ -32,23 +35,30 @@ const product = {
   <div
     class="relative z-10 flex flex-col items-center justify-center text-center text-white w-full h-full px-[5%]"
   >
-    <h1 class="text-4xl lg:text-5xl uppercase font-bold">Promociones</h1>
-    <div class="relative text-center w-fit mb-4">
-      <div
-        class="absolute top-1/2 right-1/1 -translate-y-1/2 -translate-x-2 w-12 h-1 bg-linear-to-l from-white to-inherit"
-      >
+    <header class="contents">
+      <h1 id="promociones-heading" class="text-4xl lg:text-5xl uppercase font-bold">
+        Promociones
+      </h1>
+      <div class="relative text-center w-fit mb-4">
+        <div
+          class="absolute top-1/2 right-1/1 -translate-y-1/2 -translate-x-2 w-12 h-1 bg-linear-to-l from-white to-inherit"
+          aria-hidden="true"
+        >
+        </div>
+        <h2 class="text-xs lg:text-xl">
+          No te pierdas nuestras ofertas especiales
+        </h2>
+        <div
+          class="absolute top-1/2 left-1/1 -translate-y-1/2 translate-x-2 w-12 h-1 bg-linear-to-r from-white to-inherit"
+          aria-hidden="true"
+        >
+        </div>
       </div>
-      <h2 class="text-xs lg:text-xl">
-        No te pierdas nuestras ofertas especiales
-      </h2>
-      <div
-        class="absolute top-1/2 left-1/1 -translate-y-1/2 translate-x-2 w-12 h-1 bg-linear-to-r from-white to-inherit"
-      >
-      </div>
-    </div>
+    </header>
 
-    <div
+    <article
       class="animate-on-fade-up group relative w-full h-full border rounded-2xl shadow-black/35 shadow-xl overflow-hidden"
+      aria-labelledby="promo-bifacial-title"
     >
       <Image
         src="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fpromociones%2Ffondos%2Ffondo-de-un-panel-solar.png?alt=media&token=4ec11e47-2bb7-4771-a4b7-dc5e65bb14c0"
@@ -62,22 +72,26 @@ const product = {
       />
       <div
         class="lg:hidden absolute top-0 right-0 w-full h-full bg-linear-to-br from-[#004ea999] to-[#004ea9]"
+        aria-hidden="true"
       >
       </div>
       <div
         class="absolute top-0 right-0 w-[10%] h-full bg-gray-200/15 -skew-x-12 opacity-0 group-hover:opacity-100 group-hover:-translate-x-[900%] transition-all duration-700 ease-in-out"
+        aria-hidden="true"
       >
       </div>
       <div
         class="absolute top-0 right-4 w-[1%] h-full bg-gray-200/15 -skew-x-12 opacity-0 group-hover:opacity-100 group-hover:-translate-x-[8700%] transition-all duration-750 ease-in-out"
+        aria-hidden="true"
       >
       </div>
 
       <div
         class="relative flex flex-col items-between justify-between w-full h-full text-left pl-2 lg:pl-[45%] pr-2 pt-4 pb-2"
       >
-        <div class="w-full h-auto">
+        <header class="w-full h-auto">
           <h3
+            id="promo-bifacial-title"
             class:list={[
               "relative text-4xl font-bold uppercase mb-2",
               "before:absolute before:bottom-0 before:left-0 before:translate-y-1 before:w-2/3 before:h-0.5 before:bg-linear-to-r before:from-white before:to-inherit",
@@ -86,18 +100,22 @@ const product = {
             Paneles Bifaciales
           </h3>
 
-          <div
+          <p
             class="flex flex-row items-center justify-start gap-2 text-lg font-semibold mb-8 lg:mb-4"
           >
             <span class="flex items-center justify-start gap-1">
-              <Icon name="mdi:check-circle" class={"text-green-300"} />
+              <Icon
+                name="mdi:check-circle"
+                class={"text-green-300"}
+                aria-hidden="true"
+              />
               Doble Vidrio
             </span>
 
-            <span class="text-xs">|</span>
+            <span class="text-xs" aria-hidden="true">|</span>
             <span>Mayor Rendimiento</span>
-          </div>
-        </div>
+          </p>
+        </header>
 
         <div
           class="flex flex-col lg:flex-row items-center justify-center w-full h-auto gap-10 lg:gap-8 lg:pb-[10%] mb-12 lg:mb-0"
@@ -108,27 +126,31 @@ const product = {
               "before:invisible before:lg:visible before:absolute before:bottom-0 before:-right-4 before:translate-y-1 before:w-1 before:h-full before:bg-linear-to-b before:from-inherit before:via-white before:to-inherit",
             ]}
           >
-            <div
+            <p
               class:list={[
                 "relative flex items-end font-bold gradient-yellow text-base/4 uppercase mb-3",
                 "before:absolute before:bottom-0 before:left-0 before:translate-y-2 before:w-2/3 before:h-0.5 before:bg-linear-to-r before:from-inherit before:via-white before:to-inherit",
               ]}
             >
-              <span class="text-7xl">Q{product.price}</span>
-              <div class="flex flex-col gap-0">
+              <data value={product.price} class="text-7xl">Q{product.price}</data>
+              <span class="flex flex-col gap-0">
                 <span>Por</span>
                 <span>Panel</span>
-              </div>
-            </div>
+              </span>
+            </p>
 
-            <span class="text-sm">*En la compra mínima de 36 unidades*</span>
+            <p class="text-sm">*En la compra mínima de 36 unidades*</p>
           </div>
 
-          <ul class="text-md">
+          <ul role="list" class="text-md">
             {
               BIFACIAL_PANEL.map((feature) => (
                 <li class="flex items-center justify-start gap-1 text-nowrap truncate">
-                  <Icon name="mdi:check-circle" class={"text-green-100"} />
+                  <Icon
+                    name="mdi:check-circle"
+                    class={"text-green-100"}
+                    aria-hidden="true"
+                  />
                   {feature}
                 </li>
               ))
@@ -136,42 +158,45 @@ const product = {
           </ul>
         </div>
 
-        <div
+        <footer
           class="flex flex-col lg:flex-row items-end w-full h-auto gap-6 lg:gap-8"
         >
-          <div class="flex items-center gap-4 pb-0 lg:pb-2">
-            <div class="flex items-center gap-2 font-bold">
+          <p class="flex items-center gap-4 pb-0 lg:pb-2">
+            <span class="flex items-center gap-2 font-bold">
               <Icon
                 name="lucide:alarm-clock"
                 class={"text-[#FFD700] text-3xl"}
+                aria-hidden="true"
               />
               <span>Disponible</span>
-            </div>
+            </span>
 
-            <span>|</span>
+            <span aria-hidden="true">|</span>
 
-            <div
+            <span
               class="relative before:absolute before:bottom-0 before:left-0 before:translate-y-1 before:w-2/3 before:h-0.5 before:bg-[#FFD700] text-nowrap"
             >
               <span class="text-sm">Hasta agotar existencias</span>
-            </div>
-          </div>
+            </span>
+          </p>
 
           <a
             href="https://api.whatsapp.com/send/?phone=50246090412&text=Buen día, estoy interesado en la compra de 36 paneles LONGi de 615W&type=phone_number&app_absent=0"
             target="_blank"
+            rel="noopener noreferrer"
             class="group flex items-center bg-green-600 hover:underline w-fit px-3 py-1.5 rounded-md font-bold text-nowrap truncate"
           >
-            <Icon name="mdi:whatsapp" class={"text-3xl mr-1"} />
+            <Icon name="mdi:whatsapp" class={"text-3xl mr-1"} aria-hidden="true" />
             <span>Hacer mi orden</span>
             <Icon
               name="lucide:arrow-right"
               class="group-hover:translate-x-1 transition-all duration-500 ml-2"
+              aria-hidden="true"
             />
           </a>
-        </div>
+        </footer>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
