@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import StartAdds from "@components/layout/StartAdds.astro";
 import Navbar from "@components/layout/Navbar.astro";
 import Footer from "@components/layout/Footer.astro";
 
@@ -81,6 +82,7 @@ const {
   <body>
     <Navbar />
     <slot />
+    <StartAdds />
     <Footer />
   </body>
 </html>

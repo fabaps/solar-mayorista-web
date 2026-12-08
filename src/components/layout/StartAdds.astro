@@ -1,0 +1,127 @@
+---
+import One from "@components/startAdds/One.astro";
+import { Icon } from "astro-icon/components";
+---
+
+<button id="open-modal">Abrir modal</button>
+
+<!-- Modal -->
+<div
+  id="modal"
+  class="fixed inset-0 z-[9999] hidden items-center justify-center"
+>
+  <div
+    class="absolute inset-0 bg-black/80 backdrop-blur-sm"
+    id="modal-backdrop"
+  >
+  </div>
+
+  <div
+    class="relative z-10 flex w-[90%] max-w-[800px] items-center justify-center gap-4"
+  >
+    <button
+      class="modal-arrow flex items-center justify-center size-[42px] shrink-0 rounded-full bg-white/20 text-2xl text-white border border-white/15 transition-colors hover:bg-white/40 cursor-pointer"
+      id="prev-slide"
+      aria-label="Anterior"
+    >
+      <Icon name="lucide:chevron-left" />
+    </button>
+
+    <div
+      class="flex w-full items-center justify-center overflow-hidden rounded-2xl"
+      id="modal-slide"
+    >
+      <div class="slide-content hidden">
+        <One
+          image="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fanuncios%2Fmayorista-solar-anuncio-1.png?alt=media&token=301f8c81-5211-4c4e-9147-4f72bd460269"
+        />
+      </div>
+
+      <div class="slide-content hidden">
+        <One
+          image="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fanuncios%2Fmayorista-solar-anuncio-2.png?alt=media&token=aaf6c30c-aa23-43c3-99af-5d807150ddd9"
+        />
+      </div>
+
+      <div class="slide-content hidden">
+        <One
+          image="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fanuncios%2Fmayorista-solar-anuncio-3.png?alt=media&token=ac002b2d-453f-45e1-b56d-e5977e2218c3"
+        />
+      </div>
+    </div>
+
+    <button
+      class="modal-arrow flex items-center justify-center size-[42px] shrink-0 rounded-full bg-white/20 text-2xl text-white border border-white/15 transition-colors hover:bg-white/40 cursor-pointer"
+      id="next-slide"
+      aria-label="Siguiente"
+    >
+      <Icon name="lucide:chevron-right" />
+    </button>
+
+    <button
+      class="absolute -top-11 right-0 cursor-pointer border-0 bg-transparent text-4xl text-white"
+      id="close-modal"
+      aria-label="Cerrar"
+    >
+      <Icon name="lucide:x" />
+    </button>
+
+    <div class="absolute -bottom-8 text-sm text-white" id="modal-counter"></div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById("modal");
+  const openBtn = document.getElementById("open-modal");
+  const closeBtn = document.getElementById("close-modal");
+  const backdrop = document.getElementById("modal-backdrop");
+  const prevBtn = document.getElementById("prev-slide");
+  const nextBtn = document.getElementById("next-slide");
+  const counter = document.getElementById("modal-counter");
+  const slides = modal.querySelectorAll(".slide-content");
+
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("hidden", i !== currentSlide);
+    });
+
+    counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+  }
+
+  function openModal() {
+    showSlide(0);
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    document.body.style.overflow = "";
+  }
+
+  openBtn.addEventListener("click", openModal);
+  closeBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", closeModal);
+
+  prevBtn.addEventListener("click", () => {
+    showSlide(currentSlide - 1);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    showSlide(currentSlide + 1);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (modal.classList.contains("hidden")) return;
+
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft") showSlide(currentSlide - 1);
+    if (e.key === "ArrowRight") showSlide(currentSlide + 1);
+  });
+</script>
