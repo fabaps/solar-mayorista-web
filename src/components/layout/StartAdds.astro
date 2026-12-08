@@ -3,27 +3,17 @@ import One from "@components/startAdds/One.astro";
 import { Icon } from "astro-icon/components";
 ---
 
-<button id="open-modal">Abrir modal</button>
-
 <!-- Modal -->
 <div id="modal" class="fixed inset-0 z-[9999] flex items-center justify-center">
   <div
-    class="absolute inset-0 bg-black/80 backdrop-blur-sm"
+    class="absolute inset-0 bg-black/80 backdrop-blur-sm animate-[on-fade-in_0.3s_linear]"
     id="modal-backdrop"
   >
   </div>
 
   <div
-    class="relative z-10 flex w-[90%] max-w-[800px] items-center justify-center gap-4"
+    class="relative z-10 flex w-[90%] max-w-[800px] items-center justify-center animate-[on-fade-up-slow_1s_ease-in-out]"
   >
-    <button
-      class="modal-arrow flex items-center justify-center size-[42px] shrink-0 rounded-full bg-white/20 text-2xl text-white border border-white/15 transition-colors hover:bg-white/40 cursor-pointer"
-      id="prev-slide"
-      aria-label="Anterior"
-    >
-      <Icon name="lucide:chevron-left" />
-    </button>
-
     <div
       class="flex w-full items-center justify-center overflow-hidden rounded-2xl lg:min-h-82"
       id="modal-slide"
@@ -48,49 +38,28 @@ import { Icon } from "astro-icon/components";
     </div>
 
     <button
-      class="modal-arrow flex items-center justify-center size-[42px] shrink-0 rounded-full bg-white/20 text-2xl text-white border border-white/15 transition-colors hover:bg-white/40 cursor-pointer"
-      id="next-slide"
-      aria-label="Siguiente"
-    >
-      <Icon name="lucide:chevron-right" />
-    </button>
-
-    <button
-      class="absolute -top-11 right-0 cursor-pointer border-0 bg-transparent text-4xl text-white"
+      class="absolute top-2 right-2 cursor-pointer border-0 text-xl text-black bg-white/25 backdrop-blur-sm rounded-full p-2"
       id="close-modal"
       aria-label="Cerrar"
     >
       <Icon name="lucide:x" />
     </button>
-
-    <div class="absolute -bottom-8 text-sm text-white" id="modal-counter"></div>
   </div>
 </div>
 
 <script>
   const modal = document.getElementById("modal");
-  const openBtn = document.getElementById("open-modal");
   const closeBtn = document.getElementById("close-modal");
   const backdrop = document.getElementById("modal-backdrop");
-  const prevBtn = document.getElementById("prev-slide");
-  const nextBtn = document.getElementById("next-slide");
-  const counter = document.getElementById("modal-counter");
   const slides = modal.querySelectorAll(".slide-content");
 
-  let currentSlide = 0;
-
-  function showSlide(index) {
-    currentSlide = (index + slides.length) % slides.length;
+  function openModal() {
+    const randomIndex = Math.floor(Math.random() * slides.length);
 
     slides.forEach((slide, i) => {
-      slide.classList.toggle("hidden", i !== currentSlide);
+      slide.classList.toggle("hidden", i !== randomIndex);
     });
 
-    counter.textContent = `${currentSlide + 1} / ${slides.length}`;
-  }
-
-  function openModal() {
-    showSlide(0);
     modal.classList.remove("hidden");
     modal.classList.add("flex");
     document.body.style.overflow = "hidden";
@@ -102,24 +71,13 @@ import { Icon } from "astro-icon/components";
     document.body.style.overflow = "";
   }
 
-  openBtn.addEventListener("click", openModal);
   closeBtn.addEventListener("click", closeModal);
   backdrop.addEventListener("click", closeModal);
-
-  prevBtn.addEventListener("click", () => {
-    showSlide(currentSlide - 1);
-  });
-
-  nextBtn.addEventListener("click", () => {
-    showSlide(currentSlide + 1);
-  });
 
   document.addEventListener("keydown", (e) => {
     if (modal.classList.contains("hidden")) return;
 
     if (e.key === "Escape") closeModal();
-    if (e.key === "ArrowLeft") showSlide(currentSlide - 1);
-    if (e.key === "ArrowRight") showSlide(currentSlide + 1);
   });
 
   openModal();
