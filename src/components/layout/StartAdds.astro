@@ -12,10 +12,10 @@ import { Icon } from "astro-icon/components";
   </div>
 
   <div
-    class="relative z-10 flex w-[90%] max-w-[800px] items-center justify-center animate-[on-fade-up-slow_1s_ease-in-out]"
+    class="relative z-10 flex w-[90%] max-w-[800px] items-center justify-center"
   >
     <div
-      class="flex w-full items-center justify-center overflow-hidden rounded-2xl lg:min-h-82"
+      class="flex w-full items-center justify-center overflow-hidden rounded-2xl lg:min-h-82 animate-[on-fade-up-slow_1s_ease-in-out]"
       id="modal-slide"
     >
       <div class="slide-content hidden">
@@ -35,15 +35,15 @@ import { Icon } from "astro-icon/components";
           image="https://firebasestorage.googleapis.com/v0/b/adep-bfc12.appspot.com/o/mayorista-solar%2Fanuncios%2Fmayorista-solar-anuncio-3.png?alt=media&token=ac002b2d-453f-45e1-b56d-e5977e2218c3"
         />
       </div>
-    </div>
 
-    <button
-      class="absolute top-2 right-2 cursor-pointer border-0 text-xl text-black bg-white/25 backdrop-blur-sm rounded-full p-2"
-      id="close-modal"
-      aria-label="Cerrar"
-    >
-      <Icon name="lucide:x" />
-    </button>
+      <button
+        class="absolute top-2 right-2 cursor-pointer border-0 text-xl text-black bg-white/25 backdrop-blur-sm rounded-full p-2 opacity-0 animate-[on-fade-in_0.2s_ease-in-out_1s_forwards]"
+        id="close-modal"
+        aria-label="Cerrar"
+      >
+        <Icon name="lucide:x" />
+      </button>
+    </div>
   </div>
 </div>
 
